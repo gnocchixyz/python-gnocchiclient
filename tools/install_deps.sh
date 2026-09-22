@@ -10,15 +10,17 @@ sudo apt-get update -y && sudo apt-get install -qy \
         python3 \
         python3-dev \
         python3-pip \
+        python3-venv \
         python3.10 \
         python3.10-dev \
         python3.10-distutils \
         python3.11 \
         python3.11-dev \
         python3.11-distutils \
-	python3.13 \
+	    python3.13 \
         python3.13-dev \
-        tox
+        python3.14 \
+        python3.14-dev
 
 sudo rm -rf /var/lib/apt/lists/*
 
