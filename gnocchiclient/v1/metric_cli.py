@@ -105,7 +105,7 @@ class CliMetricCreate(CliMetricCreateBase):
         return parser
 
     def take_action(self, parsed_args):
-        metric = utils.get_client(self).metric._create_new(
+        metric = utils.get_client(self).metric.create(
             archive_policy_name=parsed_args.archive_policy_name,
             name=parsed_args.name,
             resource_id=parsed_args.resource_id,

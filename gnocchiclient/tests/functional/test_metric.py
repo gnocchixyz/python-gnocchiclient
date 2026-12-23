@@ -66,7 +66,7 @@ class MetricClientTest(base.ClientTestBase):
             },
         )
         for i in range(1005):
-            c.metric.create({"archive_policy_name": apname})
+            c.metric.create(str(uuid.uuid4()), archive_policy_name=apname)
 
         result = self.gnocchi(u'metric', params=u"list")
         self.assertGreaterEqual(len(json.loads(result)), 1005)
@@ -171,9 +171,6 @@ class MetricClientTest(base.ClientTestBase):
         # GET
         result = self.gnocchi('metric', params="show %s" % metric["id"])
         metric_get = json.loads(result)
-        # `metric show` format resource/*, `metric create` does not
-        metric_get['resource_id'] = metric_get['resource/id']
-        del metric_get['resource/id']
         metric_get['archive_policy_name'] = metric_get['archive_policy/name']
         for k in list(metric_get):
             if k.startswith("archive_policy/"):
@@ -335,7 +332,6 @@ class MetricClientTest(base.ClientTestBase):
         self.assertEqual("admin", metric['creator'])
         self.assertEqual(metric_name, metric["name"])
         self.assertEqual('some-unit', metric["unit"])
-        self.assertIsNotNone(metric["resource_id"])
         self.assertIn("metric-test", metric["archive_policy/name"])
 
         # CREATE FAIL
@@ -352,11 +348,6 @@ class MetricClientTest(base.ClientTestBase):
         result = self.gnocchi('metric',
                               params="show -r metric-res %s" % metric_name)
         metric_get = json.loads(result)
-        # `metric show` returns resource details, `metric create` does not
-        metric_get['resource_id'] = metric_get['resource/id']
-        for k in list(metric_get):
-            if k.startswith("resource/"):
-                del metric_get[k]
         self.assertEqual(metric, metric_get)
 
         # MEASURES ADD
