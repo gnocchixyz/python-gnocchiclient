@@ -9,6 +9,8 @@ queue_rules:
       - check-success=test (py310)
       - check-success=test (py311)
       - check-success=test (py312)
+      - check-success=test (py313)
+      - check-success=test (py314)
     merge_conditions:
       - check-success=test (docs-gnocchi-web)
       - check-success=test (build)
@@ -16,6 +18,8 @@ queue_rules:
       - check-success=test (py310)
       - check-success=test (py311)
       - check-success=test (py312)
+      - check-success=test (py313)
+      - check-success=test (py314)
     merge_method: merge
   - name: duplicated default from automatic merge backports from Mergify
     queue_conditions:
@@ -29,6 +33,8 @@ queue_rules:
       - check-success=test (py310)
       - check-success=test (py311)
       - check-success=test (py312)
+      - check-success=test (py313)
+      - check-success=test (py314)
     merge_method: merge
 
 pull_request_rules:
