@@ -213,7 +213,7 @@ class CliBenchmarkMetricCreate(CliBenchmarkBase,
         LOG.info("Creating metrics")
         futures = pool.submit_job(
             parsed_args.count,
-            utils.get_client(self).metric._create_new,
+            utils.get_client(self).metric.create,
             archive_policy_name=parsed_args.archive_policy_name,
             resource_id=parsed_args.resource_id)
         created_metrics, runtime, stats = pool.wait_job("create", futures)

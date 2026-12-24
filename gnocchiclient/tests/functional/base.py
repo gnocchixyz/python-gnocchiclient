@@ -28,6 +28,7 @@ class ClientTestBase(unittest.TestCase):
         super(ClientTestBase, self).setUp()
         self.cli_dir = os.environ.get('GNOCCHI_CLIENT_EXEC_DIR')
         self.endpoint = os.environ.get('PIFPAF_GNOCCHI_HTTP_URL')
+        self.maxDiff = None
 
     def openstack(self, action, flags='', params='',
                   fail_ok=False, merge_stderr=False, input=None,
